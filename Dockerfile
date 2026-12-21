@@ -8,7 +8,8 @@ RUN apk add --no-cache \
     freetype-dev \
     harfbuzz \
     ca-certificates \
-    ttf-freefont
+    ttf-freefont \
+    tini
 
 # Set Puppeteer to use installed Chromium
 ENV PUPPETEER_SKIP_CHROMIUM_DOWNLOAD=true \
@@ -50,4 +51,5 @@ EXPOSE 3697
 ENV PORT 3697
 ENV NODE_ENV production
 
+ENTRYPOINT ["/sbin/tini", "--"]
 CMD ["npm", "start"]
