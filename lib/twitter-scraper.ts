@@ -1,5 +1,5 @@
 import puppeteer, { Browser, Page } from 'puppeteer';
-import { closeBrowser } from './browser-utils';
+import { closeBrowser, registerBrowser } from './browser-utils';
 
 interface TwitterPostData {
   videoId: string;
@@ -45,6 +45,7 @@ class TwitterScraper {
         '--user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
       ]
     });
+    registerBrowser(this.browser);
     
     this.page = await this.browser.newPage();
     

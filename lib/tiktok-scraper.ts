@@ -1,5 +1,5 @@
 import puppeteer, { Browser, Page } from 'puppeteer';
-import { closeBrowser } from './browser-utils';
+import { closeBrowser, registerBrowser } from './browser-utils';
 
 interface TikTokVideoData {
   videoId: string;
@@ -62,6 +62,7 @@ class TikTokScraper {
           protocolTimeout: 120000, // Increase timeout to 120 seconds
           timeout: 120000
         });
+        registerBrowser(this.browser);
         
         this.page = await this.browser.newPage();
         
